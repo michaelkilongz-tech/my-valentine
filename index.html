@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just One Question 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preload" as="image" href="https://i.postimg.cc/k4Rt92kw/3CCC99AB_9AA8_47BD_B8FD_B56E0133385E.jpg">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.container {
+  width: 95%;
+  max-width: 420px;
+  padding: 22px;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: fade 1s ease;
+}
+
+img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+  font-size: 1.55rem;
+  margin: 15px 0 10px;
+}
+
+p {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+button {
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+.yes {
+  background: linear-gradient(135deg, #ff6cab, #f857a6);
+  box-shadow: 0 0 25px rgba(255,108,171,0.7);
+}
+
+.yes:hover {
+  transform: scale(1.1);
+}
+
+.no {
+  background: linear-gradient(135deg, #b24592, #f15f79);
+  position: absolute;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+  margin-top: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 25px;
+  border: none;
+  font-size: 1rem;
+  margin-top: 15px;
+  outline: none;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fade {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="p1">
+  <img src="https://i.postimg.cc/k4Rt92kw/3CCC99AB_9AA8_47BD_B8FD_B56E0133385E.jpg" loading="eager">
+  <h1>Can I take you out someday? 🌷</h1>
+  <p>No pressure… just a simple question.</p>
+
+  <div class="buttons">
+	<button class="yes" onclick="goYes()">Yes 💖</button>
+	<button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="hidden">
+  <img src="https://i.postimg.cc/7LWTp3Q3/BC29672D_B408_4126_8ED0_03F346B944E4.jpg" loading="lazy">
+  <h1>You just made me smile ❤️</h1>
+  <p>That “yes” means more than you think.</p>
+  <button class="yes" onclick="goRizz()">Next ✨</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="hidden">
+  <img src="https://i.postimg.cc/h4VxHJFp/0BE357D7_9121_4C4A_B3BF_2F19DF0BFEE0.jpg" loading="lazy">
+  <h1>Tell me… 🎸</h1>
+  <p>Which song do you want me to sing for you?</p>
+  <input placeholder="Type your favorite song…" />
+  <button class="yes" onclick="goText()">Sing 🎶</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="hidden">
+  <h1>Okay… confession 😅</h1>
+  <p style="font-style:italic;">
+	I don’t actually know how to sing that song.<br><br>
+	But I do know this —
+	<br><br>
+	Some people feel like comfort.<br>
+	Some feel like home.<br>
+	And some… feel like both.
+	<br><br>
+	You feel like that to me.
+  </p>
+  <button class="yes" onclick="goFinal()">❤️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="p5" class="hidden">
+  <img src="https://i.postimg.cc/CLL1mdwq/22FE8C87_A048_4BEF_8CFC_BF0A2B662A34.jpg">
+  <p>Some signs don’t need words ☁️❤️</p>
+  <img src="https://i.postimg.cc/mDBRk6DR/E09C8260_580F_4769_B4D9_7A5CF2328552.jpg">
+  <p>Let’s see where this goes 🌊✨</p>
+</div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const box = document.querySelector(".buttons");
+
+function moveNo() {
+  const maxX = box.clientWidth - noBtn.clientWidth;
+  const maxY = box.clientHeight - noBtn.clientHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function goYes() {
+  p1.classList.add("hidden");
+  p2.classList.remove("hidden");
+}
+function goRizz() {
+  p2.classList.add("hidden");
+  p3.classList.remove("hidden");
+}
+function goText() {
+  p3.classList.add("hidden");
+  p4.classList.remove("hidden");
+}
+function goFinal() {
+  p4.classList.add("hidden");
+  p5.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
